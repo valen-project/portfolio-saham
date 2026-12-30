@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafi Pratama — Portofolio Saham</title>
+  <meta name="description" content="Catatan portofolio saham pribadi Rafi Pratama: posisi saham, alokasi, dan logika investasi yang terukur." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%236E1020'/><path d='M16 42l14-16 10 9 18-24' stroke='%23F2C3C6' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#beranda">Lewati ke konten</a>
+
+  <div class="app">
+    <header class="mobile-bar" id="mobileBar">
+      <a class="brand brand-compact" href="#beranda" aria-label="Rafi Pratama, ke beranda">
+        <span class="brand-mark" aria-hidden="true">RP</span>
+        <span class="brand-text">rafi<span class="brand-id">.id</span></span>
+      </a>
+      <span class="mobile-section" id="mobileSection" aria-live="polite">Beranda</span>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-progress" id="mobileProgress" aria-hidden="true"></div>
+    </header>
+
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi samping">
+      <div class="sidebar-progress" id="sidebarProgress" aria-hidden="true"></div>
+
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <a class="brand" href="#beranda" aria-label="Rafi Pratama, ke beranda">
+            <span class="brand-mark" aria-hidden="true">RP</span>
+            <span class="brand-text">rafi<span class="brand-id">.id</span></span>
+          </a>
+          <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Tutup menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <p class="sidebar-tag">Portofolio saham<br /><span>Catatan pribadi · 2026</span></p>
+      </div>
+
+      <div class="nav-group">
+        <p class="nav-label" aria-hidden="true">Navigasi</p>
+        <nav class="nav" aria-label="Navigasi utama">
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+          <a class="nav-link active" href="#beranda"><span class="nav-num">01</span><span class="nav-text">Beranda</span></a>
+          <a class="nav-link" href="#portofolio"><span class="nav-num">02</span><span class="nav-text">Portofolio</span></a>
+          <a class="nav-link" href="#analisis"><span class="nav-num">03</span><span class="nav-text">Analisis</span></a>
+          <a class="nav-link" href="#tentang"><span class="nav-num">04</span><span class="nav-text">Tentang</span></a>
+          <a class="nav-link" href="#kontak"><span class="nav-num">05</span><span class="nav-text">Kontak</span></a>
+        </nav>
+      </div>
+
+      <div class="market-card">
+        <div class="market-head">
+          <span>Pasar</span>
+          <span class="live"><i aria-hidden="true"></i>Simulasi</span>
+        </div>
+        <div class="market-row">
+          <span>IHSG</span>
+          <strong>6.942,15</strong>
+          <em class="up">+0,42%</em>
+        </div>
+        <div class="market-row">
+          <span>LQ45</span>
+          <strong>1.612,80</strong>
+          <em class="up">+0,31%</em>
+        </div>
+        <div class="market-row">
+          <span>IDX30</span>
+          <strong>1.284,55</strong>
+          <em class="down">−0,08%</em>
+        </div>
+        <p class="market-note">09:45 WIB · data contoh</p>
+      </div>
+
+      <div class="sidebar-foot">
+        <a class="sidebar-mail" href="mailto:halo@rafipratama.id">halo@rafipratama.id</a>
+        <p class="fine">© 2026 Rafi Pratama</p>
+      </div>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main" id="utama">
+      <section id="beranda" class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow reveal">
+              <span class="status-dot" aria-hidden="true"></span>
+              Portofolio saham · 30 Desember 2026
+            </p>
+
+            <h1 class="reveal" style="--delay: .08s">
+              Investasi saham yang <em>terukur</em>, bukan spekulasi.
+            </h1>
+
+            <p class="lead reveal" style="--delay: .14s">
+              Halo, saya <strong>Rafi Pratama</strong>. Saya memantau fundamental, arus kas, dan
+              valuasi setiap posisi — lalu menuliskan alasannya. Ini portofolio dan cara saya berpikir.
+            </p>
+
+            <div class="actions reveal" style="--delay: .2s">
+              <a class="btn btn-primary" href="#portofolio">
+                Lihat portofolio
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="#analisis">Cara berpikir</a>
+            </div>
+
+            <dl class="hero-stats reveal" style="--delay: .26s">
+              <div>
+                <dt>Posisi saham</dt>
+                <dd data-count="7">7</dd>
+              </div>
+              <div>
+                <dt>Return 12 bulan</dt>
+                <dd data-count="24.6" data-decimals="1" data-prefix="+" data-suffix="%">+24,6%</dd>
+              </div>
+              <div>
+                <dt>Nilai aset</dt>
+                <dd data-count="39.5" data-decimals="1" data-prefix="Rp " data-suffix=" jt">Rp 39,5 jt</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual reveal-scale" style="--delay: .16s">
+            <div class="portfolio-card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Nilai portofolio</p>
+                  <p class="card-value" data-count="39.5" data-decimals="1" data-prefix="Rp " data-suffix=" jt">Rp 39,5 jt</p>
+                </div>
+                <span class="pill up">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6"></path>
+                  </svg>
+                  <span data-count="24.6" data-decimals="1" data-prefix="+" data-suffix="%">+24,6%</span>
+                </span>
+              </div>
+
+              <div class="chart-wrap">
+                <svg class="chart-svg" viewBox="0 0 560 240" role="img" aria-label="Grafik pertumbuhan nilai portofolio">
+                  <defs>
+                    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#C2455A" stop-opacity=".42" />
+                      <stop offset="100%" stop-color="#6E1020" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#7F9FC8" />
+                      <stop offset="55%" stop-color="#D98B93" />
+                      <stop offset="100%" stop-color="#F0C2C6" />
+                    </linearGradient>
+                  </defs>
+
+                  <g class="grid" aria-hidden="true">
+                    <line x1="0" y1="60" x2="560" y2="60" />
+                    <line x1="0" y1="120" x2="560" y2="120" />
+                    <line x1="0" y1="180" x2="560" y2="180" />
+                  </g>
+
+                  <path class="chart-area" pathLength="1"
+                        d="M0 190 L60 174 L120 180 L180 150 L240 160 L300 122 L360 134 L420 98 L480 108 L560 62 L560 240 L0 240 Z" />
+                  <path class="chart-line" pathLength="1"
+                        d="M0 190 L60 174 L120 180 L180 150 L240 160 L300 122 L360 134 L420 98 L480 108 L560 62" />
+                  <line class="chart-crosshair" id="heroCrosshair" x1="0" y1="20" x2="0" y2="232" />
+                  <circle class="chart-hover-dot" id="heroHoverDot" cx="0" cy="0" r="4.5" />
+                  <circle class="chart-dot-ring" cx="560" cy="62" r="9" />
+                  <circle class="chart-dot" cx="560" cy="62" r="4.5" />
+                </svg>
+                <div class="chart-tooltip" id="heroTooltip" aria-hidden="true"></div>
+                <div class="chart-axis" aria-hidden="true">
+                  <span>Jan</span><span>Mei</span><span>Sep</span><span>Des</span>
+                </div>
+              </div>
+
+              <div class="mini-holdings">
+                <div class="mini-row">
+                  <span class="ticker">BRIS</span>
+                  <span class="mini-name">Bank Rakyat Indonesia</span>
+                  <span class="mini-change up">+5,6%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="ticker">BBCA</span>
+                  <span class="mini-name">Bank Central Asia</span>
+                  <span class="mini-change up">+3,2%</span>
+                </div>
+                <div class="mini-row">
+                  <span class="ticker">MDKA</span>
+                  <span class="mini-name">Merdeka Copper Gold</span>
+                  <span class="mini-change up">+7,3%</span>
+                </div>
+              </div>
+
+              <div class="card-foot">
+                <span>Tiga posisi terbesar · 41% aset</span>
+                <span>Simulasi 30 Des 2026</span>
+              </div>
+            </div>
+
+            <div class="float-wrap float-a" data-parallax="-0.08" aria-hidden="true">
+              <div class="float-card">
+                <strong>+7,3%</strong>
+                <span>MDKA · momentum</span>
+              </div>
+            </div>
+            <div class="float-wrap float-b" data-parallax="0.06" aria-hidden="true">
+              <div class="float-card float-delay">
+                <strong>Rp 12,1 jt</strong>
+                <span>Kas cadangan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portofolio" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow reveal">02 — Portofolio</p>
+              <h2 class="reveal" style="--delay: .06s">Tujuh posisi, satu arah: pertumbuhan nilai.</h2>
+            </div>
+            <p class="section-aside reveal" style="--delay: .12s">
+              Pilihan saya didorong oleh kualitas bisnis, arus kas, dan harga yang masuk akal.
+              Pajak dan biaya tidak termasuk dalam angka di bawah.
+            </p>
+          </div>
+
+          <div class="panel reveal">
+            <div class="panel-head">
+              <div>
+                <h3>Daftar saham</h3>
+                <p>Total aset <strong>Rp 39,5 jt</strong> · kas <strong>Rp 12,1 jt</strong></p>
+              </div>
+              <span class="tag">Data simulasi</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <caption class="sr-only">Daftar saham dalam portofolio</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Saham</th>
+                    <th scope="col">Sektor</th>
+                    <th scope="col" class="num">Jumlah</th>
+                    <th scope="col" class="num">Harga</th>
+                    <th scope="col" class="num">Nilai</th>
+                    <th scope="col" class="num">Hasil</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-sector="perbankan" style="--row-i: 0">
+                    <td><span class="rank">01</span></td>
+                    <td>
+                      <span class="ticker">BRIS</span>
+                      <span class="company">Bank Rakyat Indonesia</span>
+                    </td>
+                    <td><span class="sector">Perbankan</span></td>
+                    <td class="num">2.500</td>
+                    <td class="num">Rp 3.120</td>
+                    <td class="num">Rp 7.800.000</td>
+                    <td class="num"><span class="change up">+5,6%</span></td>
+                  </tr>
+                  <tr data-sector="perbankan" style="--row-i: 1">
+                    <td><span class="rank">02</span></td>
+                    <td>
+                      <span class="ticker">BBCA</span>
+                      <span class="company">Bank Central Asia</span>
+                    </td>
+                    <td><span class="sector">Perbankan</span></td>
+                    <td class="num">400</td>
+                    <td class="num">Rp 9.450</td>
+                    <td class="num">Rp 3.780.000</td>
+                    <td class="num"><span class="change up">+3,2%</span></td>
+                  </tr>
+                  <tr data-sector="manufaktur" style="--row-i: 2">
+                    <td><span class="rank">03</span></td>
+                    <td>
+                      <span class="ticker">ASII</span>
+                      <span class="company">Astra International</span>
+                    </td>
+                    <td><span class="sector">Manufaktur</span></td>
+                    <td class="num">900</td>
+                    <td class="num">Rp 4.980</td>
+                    <td class="num">Rp 4.482.000</td>
+                    <td class="num"><span class="change down">−1,4%</span></td>
+                  </tr>
+                  <tr data-sector="energi" style="--row-i: 3">
+                    <td><span class="rank">04</span></td>
+                    <td>
+                      <span class="ticker">MDKA</span>
+                      <span class="company">Merdeka Copper Gold</span>
+                    </td>
+                    <td><span class="sector">Energi &amp; Permin</span></td>
+                    <td class="num">1.500</td>
+                    <td class="num">Rp 2.410</td>
+                    <td class="num">Rp 3.615.000</td>
+                    <td class="num"><span class="change up">+7,3%</span></td>
+                  </tr>
+                  <tr data-sector="telekomunikasi" style="--row-i: 4">
+                    <td><span class="rank">05</span></td>
+                    <td>
+                      <span class="ticker">TLKM</span>
+                      <span class="company">Telkom Indonesia</span>
+                    </td>
+                    <td><span class="sector">Telekomunikasi</span></td>
+                    <td class="num">1.200</td>
+                    <td class="num">Rp 2.940</td>
+                    <td class="num">Rp 3.528.000</td>
+                    <td class="num"><span class="change up">+0,8%</span></td>
+                  </tr>
+                  <tr data-sector="teknologi" style="--row-i: 5">
+                    <td><span class="rank">06</span></td>
+                    <td>
+                      <span class="ticker">ARTO</span>
+                      <span class="company">Arto Indonesia</span>
+                    </td>
+                    <td><span class="sector">Teknologi</span></td>
+                    <td class="num">800</td>
+                    <td class="num">Rp 2.150</td>
+                    <td class="num">Rp 1.720.000</td>
+                    <td class="num"><span class="change down">−2,1%</span></td>
+                  </tr>
+                  <tr data-sector="energi" style="--row-i: 6">
+                    <td><span class="rank">07</span></td>
+                    <td>
+                      <span class="ticker">PGEO</span>
+                      <span class="company">Pangaea Energy</span>
+                    </td>
+                    <td><span class="sector">Energi</span></td>
+                    <td class="num">600</td>
+                    <td class="num">Rp 4.120</td>
+                    <td class="num">Rp 2.472.000</td>
+                    <td class="num"><span class="change up">+1,9%</span></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5">Total saham</td>
+                    <td class="num">Rp 27.397.000</td>
+                    <td class="num">—</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <p class="table-note">Angka bersifat ilustrasi. Harga dan jumlah saham dapat berubah.</p>
+
+            <div class="allocation">
+              <h4>Alokasi aset</h4>
+              <div class="alloc-grid">
+                <div class="alloc-row" data-sector-filter="perbankan">
+                  <span>Perbankan</span>
+                  <div class="bar"><i style="--w: 30%"></i></div>
+                  <b>30%</b>
+                </div>
+                <div class="alloc-row" data-sector-filter="energi">
+                  <span>Energi</span>
+                  <div class="bar"><i style="--w: 15%"></i></div>
+                  <b>15%</b>
+                </div>
+                <div class="alloc-row" data-sector-filter="manufaktur">
+                  <span>Manufaktur</span>
+                  <div class="bar"><i style="--w: 11%"></i></div>
+                  <b>11%</b>
+                </div>
+                <div class="alloc-row" data-sector-filter="telekomunikasi">
+                  <span>Telekomunikasi</span>
+                  <div class="bar"><i style="--w: 9%"></i></div>
+                  <b>9%</b>
+                </div>
+                <div class="alloc-row" data-sector-filter="teknologi">
+                  <span>Teknologi</span>
+                  <div class="bar"><i style="--w: 4%"></i></div>
+                  <b>4%</b>
+                </div>
+                <div class="alloc-row">
+                  <span>Kas</span>
+                  <div class="bar bar-cash"><i style="--w: 31%"></i></div>
+                  <b>31%</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analisis" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow reveal">03 — Analisis</p>
+              <h2 class="reveal" style="--delay: .06s">Logika di belakang setiap posisi.</h2>
+            </div>
+            <p class="section-aside reveal" style="--delay: .12s">
+              Saya tidak memilih saham karena grafiknya sedang naik. Saya memilihnya karena bisnisnya
+              bertahan, nilainya masuk akal, dan risikonya sudah saya hitung.
+            </p>
+          </div>
+
+          <div class="analysis-grid">
+            <article class="analysis-card reveal">
+              <span class="analysis-num">01 / FUNDAMENTAL</span>
+              <h3>Valuasi di bawah rata-rata</h3>
+              <p>
+                Pasar sering membebankan diskon pada saham yang terlihat volatil. Saya cek PER, PBV,
+                dan imbal hasil kepemilikan sebelum membeli — bukan hanya grafik.
+              </p>
+              <span class="tag">Fundamental</span>
+            </article>
+
+            <article class="analysis-card reveal" style="--delay: .08s">
+              <span class="analysis-num">02 / KUALITAS</span>
+              <h3>Arus kas yang bisa diandalkan</h3>
+              <p>
+                Untung di kertas bisa keredip dari akrual. Posisi saya diuji dengan free cash flow,
+                utang bersih, dan kualitas laba minimal tiga tahun.
+              </p>
+              <span class="tag">Kualitas</span>
+            </article>
+
+            <article class="analysis-card reveal" style="--delay: .16s">
+              <span class="analysis-num">03 / RISIKO</span>
+              <h3>Risiko dihitung, bukan diabaikan</h3>
+              <p>
+                Konsentrasi, sektor, dan batas posisi saya catat. Tidak ada satu saham yang boleh
+                mengubah arah seluruh portofolio.
+              </p>
+              <span class="tag">Manajemen risiko</span>
+            </article>
+          </div>
+
+          <div class="panel chart-panel reveal">
+            <div class="panel-head">
+              <div>
+                <h3>Performa relatif 12 bulan</h3>
+                <p>Portofolio dibandingkan dengan IHSG, dalam indeks relatif.</p>
+              </div>
+              <span class="tag tag-maroon">Ilustrasi</span>
+            </div>
+
+            <div class="compare-wrap">
+              <svg class="compare-svg" viewBox="0 0 800 300" role="img" aria-label="Grafik perbandingan performa portofolio dan IHSG">
+                <defs>
+                  <linearGradient id="compareGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#C2455A" stop-opacity=".34" />
+                    <stop offset="100%" stop-color="#6E1020" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+
+                <g class="grid" aria-hidden="true">
+                  <line x1="0" y1="75" x2="800" y2="75" />
+                  <line x1="0" y1="150" x2="800" y2="150" />
+                  <line x1="0" y1="225" x2="800" y2="225" />
+                </g>
+
+                <path class="compare-area" pathLength="1"
+                      d="M0 240 L90 226 L180 232 L270 198 L360 206 L450 168 L540 182 L630 138 L720 152 L800 96 L800 300 L0 300 Z" />
+                <path class="compare-line index" pathLength="1"
+                      d="M0 244 L90 240 L180 224 L270 220 L360 210 L450 206 L540 196 L630 190 L720 186 L800 176" />
+                <path class="compare-line portfolio" pathLength="1"
+                      d="M0 240 L90 226 L180 232 L270 198 L360 206 L450 168 L540 182 L630 138 L720 152 L800 96" />
+                <line class="chart-crosshair" id="compareCrosshair" x1="0" y1="40" x2="0" y2="290" />
+                <circle class="chart-hover-dot index-dot" id="compareHoverIndex" cx="0" cy="0" r="4.5" />
+                <circle class="chart-hover-dot" id="compareHoverPort" cx="0" cy="0" r="5" />
+                <circle class="compare-end-dot index-end" cx="800" cy="176" r="4.5" />
+                <circle class="compare-end-ring" cx="800" cy="96" r="10" />
+                <circle class="compare-end-dot port-end" cx="800" cy="96" r="5" />
+              </svg>
+              <div class="chart-tooltip" id="compareTooltip" aria-hidden="true"></div>
+
+              <div class="compare-axis" aria-hidden="true">
+                <span>Okt</span><span>Nov</span><span>Des</span><span>Jan</span><span>Feb</span>
+              </div>
+            </div>
+
+            <div class="legend">
+              <span><i class="dot dot-maroon" aria-hidden="true"></i>Portofolio saya</span>
+              <span><i class="dot dot-navy" aria-hidden="true"></i>IHSG</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tentang" class="section">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <p class="eyebrow reveal">04 — Tentang</p>
+            <h2 class="reveal" style="--delay: .06s">
+              Belajar pasar, bukan sekadar menonton harganya.
+            </h2>
+            <p class="reveal" style="--delay: .12s">
+              Saya mulai membuka akun saham pada 2021 dengan anggapan bahwa harga yang turun selalu
+              menjadi peluang. Sejak itu saya belajar membedakan harga dan nilai, serta menunggu bukti
+              sebelum membeli.
+            </p>
+            <p class="reveal" style="--delay: .18s">
+              Sekarang saya menulis catatan untuk setiap posisi: mengapa saya memegang, apa yang bisa
+              membuatnya salah, dan kapan saya akan keluar. Portofolio ini adalah hasil dari proses itu —
+              bukan dari akal-akalan.
+            </p>
+            <a class="text-link reveal" style="--delay: .24s" href="#kontak">
+              Mulai percakapan
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="about-side">
+            <div class="fact-card reveal" style="--delay: .1s">
+              <span class="fact-label">Tiga langkah saya</span>
+              <ol class="steps">
+                <li>
+                  <span class="step-no">01</span>
+                  <div><strong>Riset</strong><span>Cek bisnis, industri, dan valuasi.</span></div>
+                </li>
+                <li>
+                  <span class="step-no">02</span>
+                  <div><strong>Uji</strong><span>Hitung risiko, utang, dan arus kas.</span></div>
+                </li>
+                <li>
+                  <span class="step-no">03</span>
+                  <div><strong>Tindak</strong><span>Catat alasan dan batas kehilangan.</span></div>
+                </li>
+              </ol>
+            </div>
+
+            <ul class="values reveal" style="--delay: .16s">
+              <li><strong>Konsistensi</strong><span>Rutin lebih berguna daripada dramatis.</span></li>
+              <li><strong>Transparansi</strong><span>Alasan saya bisa diperiksa dan diuji.</span></li>
+              <li><strong>Batas</strong><span>Tidak ada posisi yang boleh merusak semuanya.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" class="section contact-section">
+        <div class="container">
+          <div class="contact panel reveal">
+            <div class="contact-copy">
+              <p class="eyebrow">05 — Kontak</p>
+              <h2>Mari bicara soal pasar — dengan jujur dan tanpa jarak.</h2>
+              <p>
+                Apakah Anda ingin membahas metode, meminta pendapat, atau sekadar berbagi insight?
+                Kirim pesan dan saya akan balas dalam satu dua hari kerja.
+              </p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:halo@rafipratama.id">
+                Tulis email
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 6h16v12H4z"></path>
+                  <path d="m4 7 8 6 8-6"></path>
+                </svg>
+              </a>
+              <a class="btn btn-ghost" href="https://linkedin.com/in/rafipratama" target="_blank" rel="noopener">
+                LinkedIn
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect width="4" height="12" x="2" y="9"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>© 2026 Rafi Pratama. Semua hak dilindungi.</p>
+          <p class="fine">Proyek portofolio contoh · data ilustrasi, bukan rekomendasi investasi.</p>
+          <a href="#beranda" class="top-link">Ke atas ↑</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
